@@ -1,0 +1,45 @@
+{
+  "name": "depth-parallax-photo",
+  "version": "0.1.0",
+  "description": "Zero-dependency MIT WebGL <depth-parallax-photo> Web Component for real-time 3D photo + depth map parallax with pointer and gyroscope damping.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/depth-parallax-photo.js",
+  "module": "./dist/depth-parallax-photo.js",
+  "types": "./dist/depth-parallax-photo.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/depth-parallax-photo.d.ts",
+      "import": "./src/index.js",
+      "default": "./dist/depth-parallax-photo.js"
+    },
+    "./math": {
+      "import": "./src/math.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.playwright.mjs",
+    "demo": "node scripts/serve-demo.mjs"
+  },
+  "keywords": [
+    "webgl",
+    "web-components",
+    "custom-element",
+    "3d-photo",
+    "depth-map",
+    "parallax",
+    "gyroscope",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

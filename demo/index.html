@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&lt;depth-parallax-photo&gt; — Zero-Dependency WebGL 3D Photo Parallax</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23131722'/%3E%3Ccircle cx='12' cy='12' r='6' fill='%237cb4ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MIT · Zero Dependencies · Custom Element</p>
+        <h1>&lt;depth-parallax-photo&gt;</h1>
+        <p class="lead">
+          Real-time single-photo + depth-map 3D parallax in pure WebGL with edge-pinning,
+          exponential pointer/gyroscope damping, and Canvas 2D fallback.
+        </p>
+      </div>
+      <div class="badge-row">
+        <span class="pill">0 runtime deps</span>
+        <span class="pill">&lt;15 KB gzip</span>
+        <span class="pill">WebGL + 2D fallback</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card" aria-label="Interactive 3D viewport">
+        <div class="viewer-wrap">
+          <depth-parallax-photo
+            id="viewer"
+            motion="orbit"
+            strength="0.65"
+            aspect="4:5"
+            preserve-drawing-buffer
+            alt="Interactive 3D depth parallax demo viewport"
+          ></depth-parallax-photo>
+        </div>
+        <div class="status-bar">
+          <span id="status-renderer">renderer: initializing</span>
+          <span id="status-dims">loading…</span>
+        </div>
+        <div class="depth-inspector" id="depth-inspector" hidden>
+          <img id="depth-preview-img" alt="Active grayscale depth map">
+          <div>
+            <strong>Depth Map Inspector</strong>
+            <p id="depth-preview-note" style="margin:4px 0 0;font-size:12px;color:var(--muted)"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-card" aria-label="Component controls">
+        <div class="control-group">
+          <div class="label-row"><span>Offline Demo Scenes</span></div>
+          <div class="btn-group" id="scene-buttons"></div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Test Your Own Photo + Depth Map</span></div>
+          <div class="upload-row">
+            <label class="file-btn">
+              <strong>Load Photo</strong>
+              <span>JPEG, PNG, WebP</span>
+              <input id="upload-color" type="file" accept="image/*">
+            </label>
+            <label class="file-btn">
+              <strong>Load Depth Map</strong>
+              <span>Grayscale PNG/WebP</span>
+              <input id="upload-depth" type="file" accept="image/*">
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Camera Motion Preset</span></div>
+          <div class="btn-group">
+            <button type="button" data-motion="orbit" aria-pressed="true">Orbit</button>
+            <button type="button" data-motion="dolly" aria-pressed="false">Dolly</button>
+            <button type="button" data-motion="swing" aria-pressed="false">Swing</button>
+            <button type="button" data-motion="still" aria-pressed="false">Still</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="strength-input">Depth Displacement</label>
+            <output id="strength-output" for="strength-input">65%</output>
+          </div>
+          <input id="strength-input" type="range" min="0" max="120" value="65">
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Aspect Ratio</span></div>
+          <div class="btn-group">
+            <button type="button" data-aspect="4:5" aria-pressed="true">4:5</button>
+            <button type="button" data-aspect="5:4" aria-pressed="false">5:4</button>
+            <button type="button" data-aspect="16:10" aria-pressed="false">16:10</button>
+            <button type="button" data-aspect="1:1" aria-pressed="false">1:1</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="btn-group">
+            <button type="button" id="toggle-depth" aria-pressed="false">Inspect Depth Map</button>
+            <button type="button" id="toggle-gyro" aria-pressed="false">Enable Gyroscope</button>
+            <button type="button" id="reset-pose">Reset Pose</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <span>HTML Embed</span>
+            <button type="button" id="copy-snippet">Copy HTML</button>
+          </div>
+          <pre class="snippet-box" id="snippet"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MIT License · Built for static sites, portfolios, and product showcases.</span>
+      <span>
+        Need automatic browser-side depth generation or 3D lighting?
+        <a href="https://malette.app/3d-photo/" target="_blank" rel="noopener noreferrer">Malette 3D Photo</a>
+        ·
+        <a href="https://malette.app/relight/" target="_blank" rel="noopener noreferrer">Malette Relight</a>
+      </span>
+    </footer>
+  </div>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
