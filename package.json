@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Zero-dependency MIT WebGL <depth-parallax-photo> Web Component for real-time 3D photo + depth map parallax with pointer and gyroscope damping.",
   "license": "MIT",
+  "author": "Malette",
+  "homepage": "https://malette.app/3d-photo/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinchanz/malette-oss-depth-parallax.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jinchanz/malette-oss-depth-parallax/issues"
+  },
   "type": "module",
   "main": "./dist/depth-parallax-photo.js",
   "module": "./dist/depth-parallax-photo.js",
