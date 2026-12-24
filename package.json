@@ -1,7 +1,7 @@
 {
   "name": "depth-parallax-photo",
   "version": "0.1.0",
-  "description": "Zero-dependency MIT WebGL <depth-parallax-photo> Web Component for real-time 3D photo + depth map parallax with pointer and gyroscope damping.",
+  "description": "Zero-dependency MIT WebGL2 client-side <depth-parallax-photo> Web Component for real-time 3D photo depth map parallax with pointer and gyroscope damping — runs Airplane Mode offline with no cloud upload (<10 KB gzip).",
   "license": "MIT",
   "author": "Malette",
   "homepage": "https://malette.app/3d-photo/",
@@ -40,12 +40,17 @@
   },
   "keywords": [
     "webgl",
+    "webgl2",
+    "client-side",
     "web-components",
     "custom-element",
     "3d-photo",
     "depth-map",
     "parallax",
+    "spatial-photo",
     "gyroscope",
+    "offline-first",
+    "no-cloud-upload",
     "zero-dependency"
   ],
   "engines": {
